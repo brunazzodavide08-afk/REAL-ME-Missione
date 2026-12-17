@@ -3,29 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REAL ME – Missione: conoscersi</title>
+  <title>LAVORI IN CORSO – REAL ME</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="toast-container" aria-live="polite"></div>
 
+  <div class="hazard-stripe"></div>
+
   <div class="app-shell">
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-badge">REAL ME</span>
-        <span class="brand-sub">Missione: conoscersi</span>
+        <span class="brand-badge">🚧 LAVORI IN CORSO</span>
+        <span class="brand-sub">REAL ME • 75 min</span>
       </div>
       <div class="top-actions">
         <button id="sound-toggle" class="icon-btn" type="button" aria-label="Attiva o disattiva suoni">
-          🔊 Suoni ON
+          🔊 Audio ON
         </button>
-        <button id="restart-btn" class="icon-btn subtle" type="button" aria-label="Ricomincia">
-          ↺ Reset
+        <button id="admin-btn" class="icon-btn admin-trigger" type="button">
+          🔐 Animatori
         </button>
       </div>
     </header>
 
-    <nav class="stepper" aria-label="Progresso missioni">
+    <div class="status-strip">
+      <span id="participant-badge">Operatore: da selezionare</span>
+      <span id="time-badge">Durata prevista: 1h 15m</span>
+    </div>
+
+    <nav class="stepper" aria-label="Progresso cantiere">
       <div class="stepper-track">
         <div id="progress-fill" class="stepper-fill"></div>
       </div>
@@ -33,6 +40,27 @@
     </nav>
 
     <main id="app-view" class="view-card"></main>
+  </div>
+
+  <!-- Modale PIN Animatori -->
+  <div id="pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="modal-card">
+      <h3 id="pin-title">Area Riservata Animatori</h3>
+      <p>Inserisci il PIN per gestire l'elenco giocatori e visualizzare le risposte salvate su questo dispositivo.</p>
+      <input
+        id="pin-input"
+        type="password"
+        inputmode="numeric"
+        class="text-input"
+        placeholder="Inserisci PIN..."
+        autocomplete="off"
+      />
+      <div id="pin-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button id="pin-cancel" class="icon-btn" type="button">Annulla</button>
+        <button id="pin-submit" class="primary-btn small" type="button">Accedi</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
