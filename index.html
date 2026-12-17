@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REAL ME – Missione: conoscersi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">REAL ME</span>
+        <span class="brand-sub">Missione: conoscersi</span>
+      </div>
+      <div class="top-actions">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Attiva o disattiva suoni">
+          🔊 Suoni ON
+        </button>
+        <button id="restart-btn" class="icon-btn subtle" type="button" aria-label="Ricomincia">
+          ↺ Reset
+        </button>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="Progresso missioni">
+      <div class="stepper-track">
+        <div id="progress-fill" class="stepper-fill"></div>
+      </div>
+      <div class="stepper-labels" id="stepper-labels"></div>
+    </nav>
+
+    <main id="app-view" class="view-card"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
